@@ -91,7 +91,7 @@ CTP.CAU_HINH = {
   C.ngon_ngu = "zh";            // bật CTP.ZH trong core.js: chữ Hán kèm pinyin, giọng zh-CN
   C.duoi_giong = "ogg";          // giọng thu sẵn: Opus
   C.ten = "Chinese & Adventures · 有人在吗？"; C.ten_ngan = "有人在吗？";
-  C.phien_ban = "1.0.1";
+  C.phien_ban = "1.0.2";
   C.khoa_luu = "ecalit5zh.";          // không trùng bản tiếng Anh nên hai game không đọc bản lưu của nhau
   C.phu_de = {"vi": "Ai ở đó không?", "en": ""};
   if (C.phan) C.phan.forEach(function (p, i) { var zh = ["序幕，第一章到第六章", "第七章到第十一章，尾声"]; if (zh[i]) p.ten.en = zh[i]; });
