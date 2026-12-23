@@ -1,0 +1,59 @@
+/* Bản Trung – Việt · zh.css
+   Nạp SAU css/style.css (và css của Season). Phông chữ Hán, pinyin nhỏ trên đầu chữ, màu theo thanh điệu.
+   Phông: Source Han Sans CN Medium (Adobe, bản phát hành theo giấy phép Apache 2.0 ghi trong bảng tên của phông, xem fonts/LICENSE-SourceHanSans.txt),
+   cắt gọn chỉ còn các chữ có trong game: fonts/han.woff (tieng-trung/tools/dung-ban.py).
+   Chạy trên Chrome 83: không dùng :is(), :where(), gap của flex. */
+
+@font-face { font-family: 'HanSans'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url(../fonts/han.woff) format('woff');
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+
+/* Quicksand không có chữ Hán: trình duyệt lấy HanSans cho chữ Hán, Quicksand cho chữ Việt và pinyin */
+body { font-family: "Quicksand", "HanSans", "Segoe UI", Roboto, Arial, sans-serif; }
+.zh, .tu-zh, .the-tu .chu, .mg-chu, .mg-the-lat .mg-chu, .ten-tt {
+  font-family: "Quicksand", "HanSans", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif !important; letter-spacing: 0; }
+
+/* Pinyin trên đầu chữ */
+.zh ruby { ruby-position: over; -webkit-ruby-position: before; ruby-align: center; }
+.zh rt { font-family: "Quicksand", "HanSans", sans-serif; font-size: .46em; font-weight: 700; line-height: 1.05;
+  letter-spacing: 0; text-transform: none; opacity: .92; user-select: none; -webkit-user-select: none; }
+.zh.co-py { line-height: 1.95; }
+/* Tắt pinyin trong Tùy chọn: ẩn ngay, không phải dựng lại màn (trừ chỗ luôn cần pinyin) */
+body.an-py .zh:not(.luon-py) rt { display: none; }
+body.an-py .zh.co-py:not(.luon-py) { line-height: inherit; }
+
+/* Màu thanh điệu (chỉ tô pinyin): 1 đỏ, 2 cam, 3 xanh lá, 4 xanh dương, nhẹ xám */
+.zh rt.th1 { color: #e5533d; }
+.zh rt.th2 { color: #e8930c; }
+.zh rt.th3 { color: #2e9e4f; }
+.zh rt.th4 { color: #3b78d8; }
+.zh rt.th5 { color: #8a8a99; }
+
+/* Chữ Hán trong câu tiếng Việt: tô như từ tiếng Anh in hoa của bản gốc, chạm để nghe */
+.tu-en.tu-zh { white-space: nowrap; }
+
+/* Thẻ từ, bàn ghép: chữ Hán cần to hơn chữ Latinh một chút để đọc rõ nét */
+.the-tu .chu .zh, .mg-chu .zh { font-size: 1.12em; }
+.mg-the-lat .mg-chu .zh rt { font-size: .5em; }
+
+/* Lời kể bản gốc in nghiêng: chữ Hán không có dạng nghiêng thật (trình duyệt xiên giả, khó đọc) nên giữ đứng */
+.zh, .zh ruby, .zh rt { font-style: normal; }
+/* hở chút giữa các ô pinyin để hai âm liền nhau không dính (shàng bèng, không phải shàngbèng) */
+.zh rt { padding: 0 .14em; }
+
+/* Season 4 (minigame-s4.js): mảnh bay, ô mảnh, chữ mực, thẻ đọc to dùng cùng bộ chữ Hán của game */
+.bc-o, .bc-manh, .dt-chu, .dt-the, .dt-lech .tu { font-family: "Quicksand", "HanSans", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif !important; letter-spacing: 0; }
+.bc-manh { font-weight: 700; }
+.dt-chu { letter-spacing: 2px; }
+
+/* Season 4, bat_chu: mảnh bay và ô ghép kèm pinyin (ruby) */
+.zh .bc-manh, .zh .bc-o { line-height: 1.05; }
+.zh .bc-manh { display: flex; align-items: center; justify-content: center; padding-top: 2px; padding-bottom: 2px; }
+.zh .bc-manh ruby, .zh .bc-o ruby { line-height: 1.05; }
+.zh .bc-manh rt, .zh .bc-o rt { font-size: 12px; line-height: 1.1; }
+/* Session 5: nút Bỏ qua của Angela đứng bên trái nút toàn màn hình, không bị che */
+.lit-bo { right: 74px; top: 17px; }
+@media (max-height: 420px) { .lit-bo { right: 62px; top: 14px; } }
+
+/* mảnh hai chữ (一点, 两个…) không xuống dòng */
+.manh .giay, .manh-ghep { white-space: nowrap; }
